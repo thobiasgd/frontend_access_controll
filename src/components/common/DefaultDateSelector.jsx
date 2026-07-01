@@ -1,0 +1,50 @@
+import { useId } from "react";
+
+export default function DefaultDateSelector({
+  title,
+  value,
+  onChange = () => {},
+  className = "",
+}) {
+  const id = useId();
+
+  // Normaliza valor -> evita quebrar o input
+  const safeValue = value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
+
+  function handleChange(e) {
+    onChange(e.target.value); // AQUI ESTÁ A CORREÇÃO
+  }
+
+  return (
+    <div className="flex flex-col w-[200px]">
+      {title && (
+        <label htmlFor={id} className="ml-1 mb-1 text-[#3F3F37] font-bold">
+          {title}
+        </label>
+      )}
+
+      <input
+        id={id}
+        type="date"
+        value={safeValue}
+        onChange={handleChange}
+        className={`
+          rounded-lg
+          bg-[#ECECD9]
+          border border-[#878472]
+          shadow-md
+          px-3
+          h-10
+          text-[#3F3F37]
+          outline-none
+          focus:border-[#DE541E]
+          focus:ring-2
+          focus:ring-[#DE541E]/30
+          hover:bg-[#e3e3c7]
+          transition-all
+          ${className}
+        `}
+      />
+    </div>
+  );
+}
